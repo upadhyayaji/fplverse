@@ -66,6 +66,7 @@ function fixtureInfo(teamId, gameweek) {
 function predictionFor(player, gameweek) {
   return predictPlayerPoints({
     player,
+    players: state.bootstrap.elements,
     fixtures: state.fixtures,
     gameweek,
     completedGameweeks: completedGameweeks(),

@@ -5,7 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Track FPL predictions"]
+    workflows: ["Track FPL predictions", "Refresh official player history"]
     types: [completed]
     branches: [main]
 

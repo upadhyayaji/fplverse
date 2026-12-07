@@ -1,7 +1,7 @@
 import { predictPlayerBreakdown, COMPONENTS, modelVersion } from "../assets/predictions.mjs";
 
 import { predictPlayerPoints as predictV1 } from "../assets/predictions-v1.mjs";
-import { predictPlayerPoints as predictV2 } from "../assets/predictions-v2.mjs";
+import { predictPlayerPoints as predictV3 } from "../assets/predictions-v3.mjs";
 
 export function makeSnapshot(bootstrap, fixtures, capturedAt, modelHash) {
   const now = Date.parse(capturedAt);
@@ -22,16 +22,16 @@ export function makeSnapshot(bootstrap, fixtures, capturedAt, modelHash) {
     isNextGameweek: event.id === nextUnfinished,
     fixtures, // Preserve historical opponent inputs as well as target fixtures.
     comparisonVersion: "heuristic-v1",
-    previousModelVersion: "components-v2",
+    previousModelVersion: "components-v3-history",
     players: bootstrap.elements.map(player => {
-      const options = {player,fixtures,gameweek:event.id,completedGameweeks:completed,isNextGameweek:event.id===nextUnfinished};
+      const options = {player,players:bootstrap.elements,fixtures,gameweek:event.id,completedGameweeks:completed,isNextGameweek:event.id===nextUnfinished};
       const breakdown = predictPlayerBreakdown(options);
       const predicted = breakdown.total;
       const comparison = predictV1(options);
       const baseline = Number(player.points_per_game) || 0;
       if (!Number.isFinite(predicted)) throw new Error("Non-finite forecast");
       return {id:player.id,name:player.web_name,position:player.element_type,
-        predicted,baseline,comparison,previousModel:predictV2(options),components:breakdown.components,fixturePredictions:breakdown.fixtures,inputs:player};
+        predicted,baseline,comparison,previousModel:predictV3(options),components:breakdown.components,fixturePredictions:breakdown.fixtures,inputs:player};
     }),
   };
 }

@@ -1,5 +1,9 @@
 # Prediction evaluation
 
+Current live model: [components-v4-team-minutes](model-v4.md). New snapshots compare
+v4 with preserved v3 and v1; earlier snapshot versions and comparison labels remain
+unchanged. The sections below document the original tracking/component design.
+
 Track FPL predictions runs hourly at minute 23, plus manual dispatch. On the first
 successful run within 24 hours before a deadline it freezes that gameweek's player
 forecasts. Runs after the deadline cannot backfill it. GitHub schedules are best

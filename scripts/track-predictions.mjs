@@ -19,7 +19,7 @@ try {
   if(!attachHistory(bootstrap,archive)) console.warn("Historical archive not applicable; using current-season fallback");
 } catch(error) { console.warn("Historical archive unavailable:",error.message); }
 const modelHash=createHash("sha256");
-for(const file of ["predictions.mjs","prediction-history.mjs","predictions-v1.mjs","predictions-v2.mjs"]) modelHash.update(file).update(await readFile(new URL("../assets/"+file,import.meta.url)));
+for(const file of ["predictions.mjs","prediction-minutes.mjs","prediction-recent.mjs","prediction-history.mjs","predictions-v1.mjs","predictions-v2.mjs","predictions-v3.mjs"]) modelHash.update(file).update(await readFile(new URL("../assets/"+file,import.meta.url)));
 const modelDigest=modelHash.digest("hex");
 // Timestamp after both responses arrive. A job crossing the deadline cannot create a late forecast.
 const snapshot=makeSnapshot(bootstrap,fixtures,new Date().toISOString(),modelDigest);

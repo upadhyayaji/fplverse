@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { attachHistory, historicalPrior } from "../assets/prediction-history.mjs";
-import { predictPlayerPoints } from "../assets/predictions.mjs";
+// Preserve the historical comparison's exact behavior even after the live model advances.
+import { predictPlayerPoints } from "../assets/predictions-v3.mjs";
 import { predictPlayerPoints as v2 } from "../assets/predictions-v2.mjs";
 const bootstrap=()=>({events:[{deadline_time:"2026-08-21T17:30:00Z"}],elements:[{id:55,code:123,team:1,element_type:4,minutes:90,starts:1,goals_scored:0,expected_goals:"0",assists:0,expected_assists:"0",status:"a"}]});
 const archive={schema:1,season:2026,capturedAt:"2026-09-01T00:00:00Z",source:"official",players:{123:{code:123,seasons:[

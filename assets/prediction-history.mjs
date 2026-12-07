@@ -30,6 +30,12 @@ export function attachHistory(bootstrap, archive, now = Date.now()) {
     if (!record || record.code !== player.code) continue;
     player.prediction_history = {season, capturedAt:archive.capturedAt, source:archive.source,
       seasons:(record.seasons || []).filter(row => row.element_code === player.code && [1,2].includes(season-Number(row.season_name?.slice(0,4))))};
+    // Keep recent logs separate: v3 continues to use its unchanged historical priors.
+    // Stale logs should not override a current lineup; season totals remain a fallback.
+    delete player.prediction_recent;
+    if (Array.isArray(record.recent) && now-captured <= 72*3600000) {
+      player.prediction_recent = {season, capturedAt:archive.capturedAt, matches:record.recent};
+    }
   }
   return true;
 }

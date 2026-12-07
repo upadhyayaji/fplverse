@@ -54,6 +54,7 @@ jobs:
           node tests/predictions.test.mjs
           node tests/prediction-components.test.mjs
           node tests/prediction-history.test.mjs
+          node tests/prediction-minutes.test.mjs
           node tests/prediction-audit.test.mjs
           node --check assets/prediction-accuracy.js
           node --check scripts/track-predictions.mjs
