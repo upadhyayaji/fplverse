@@ -2,7 +2,7 @@ name: Refresh official player history
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 4 * * 2"
+    - cron: "41 4 * * *"
 permissions:
   contents: write
 concurrency:
@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: "22"
       - run: node tests/prediction-history.test.mjs
+      - run: node tests/prediction-minutes.test.mjs
       - run: node scripts/collect-player-history.mjs
       - name: Persist complete official history
         run: |

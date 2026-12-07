@@ -1,5 +1,6 @@
 import { mkdir, writeFile, rename } from "node:fs/promises";
 import { HISTORY_FIELDS, seasonStart } from "../assets/prediction-history.mjs";
+import { RECENT_FIELDS } from "../assets/prediction-recent.mjs";
 const base = "https://fantasy.premierleague.com/api";
 async function get(path) {
   for (let attempt=0; attempt<3; attempt++) {
@@ -14,14 +15,17 @@ const bootstrap = await get("/bootstrap-static/");
 const season = seasonStart(bootstrap);
 if (!Number.isInteger(season) || !bootstrap.elements?.length) throw new Error("Invalid bootstrap");
 const players = {}, queue = [...bootstrap.elements];
+const finalWeeks = new Set(bootstrap.events.filter(e => e.finished && e.data_checked).map(e => e.id));
 let done=0;
 await Promise.all(Array.from({length:4},async()=>{
   while(queue.length) {
     const player=queue.shift(), summary=await get(`/element-summary/${player.id}/`);
-    if (!Array.isArray(summary.history_past)) throw new Error(`Missing history for ${player.id}`);
+    if (!Array.isArray(summary.history_past) || !Array.isArray(summary.history)) throw new Error(`Missing history for ${player.id}`);
     const seasons=summary.history_past.filter(row=>row.element_code===player.code && [1,2].includes(season-Number(row.season_name?.slice(0,4))))
       .map(row=>Object.fromEntries(["season_name","element_code","minutes",...HISTORY_FIELDS].filter(key=>key in row).map(key=>[key,row[key]])));
-    players[player.code]={code:player.code,seasons};
+    const recent = summary.history.filter(row => finalWeeks.has(row.round))
+      .map(row => Object.fromEntries(RECENT_FIELDS.filter(key=>key in row).map(key=>[key,row[key]])));
+    players[player.code]={code:player.code,seasons,recent};
     if(++done%50===0) console.log(`Collected ${done}/${bootstrap.elements.length}`);
     await new Promise(r=>setTimeout(r,250));
   }

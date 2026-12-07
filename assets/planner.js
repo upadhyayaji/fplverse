@@ -275,6 +275,7 @@ function predictionFor(player, gameweek = state.activeGw) {
   const nextGameweek = events.find((event) => !event.finished)?.id;
   return predictPlayerPoints({
     player,
+    players: state.bootstrap.elements,
     fixtures: state.fixtures,
     gameweek,
     completedGameweeks,
